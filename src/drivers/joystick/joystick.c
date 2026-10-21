@@ -34,7 +34,6 @@
 #include <mint/basepage.h>
 #include <mint/osbind.h>
 #include <mint/ostruct.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "../../xpad.h"
@@ -97,6 +96,17 @@ static void init_block(void)
     }
 }
 
+/*
+ * Console output goes through Cconws, never printf. A resident driver
+ * keeps every byte of library it links, and printf alone is 7K of it,
+ * mostly floating point that nothing here prints. The Makefile links
+ * libcmini rather than mintlib for the same reason.
+ */
+static void say(const char *s)
+{
+    (void)Cconws(s);
+}
+
 /* ------------------------------------------------------------------ */
 /* Self test                                                           */
 /* ------------------------------------------------------------------ */
@@ -106,7 +116,12 @@ static int chain_calls;
 
 static void check(int ok, const char *what)
 {
-    printf("%-44s %s\n", what, ok ? "ok" : "FAIL");
+    size_t n;
+
+    say(what);
+    for (n = strlen(what); n < 44; n++)
+        Cconout(' ');
+    say(ok ? " ok\r\n" : " FAIL\r\n");
     if (!ok)
         failures++;
 }
@@ -219,9 +234,8 @@ static int selftest(void)
           "axes and triggers stay zero");
     check(block.caps == 0, "no capabilities are claimed");
 
-    printf("\n%s\n", failures ? "FAILED" : "all checks passed");
-    printf("XPAD-DONE %d\n", failures ? 1 : 0);
-    fflush(stdout);
+    say(failures ? "\r\nFAILED\r\n" : "\r\nall checks passed\r\n");
+    say(failures ? "XPAD-DONE 1\r\n" : "XPAD-DONE 0\r\n");
 
     return failures ? 1 : 0;
 }
@@ -248,7 +262,7 @@ static int install(void)
      * shim like this must not displace something better. */
     if (xpad_find())
     {
-        printf("An Xpad provider is already installed. Leaving it alone.\n");
+        say("An Xpad provider is already installed. Leaving it alone.\r\n");
         return 0;
     }
 
@@ -256,14 +270,14 @@ static int install(void)
 
     if (!xpad_publish(&block))
     {
-        printf("Could not install the XPAD cookie. Is the jar full?\n");
+        say("Could not install the XPAD cookie. Is the jar full?\r\n");
         return 0;
     }
 
     vecs = Kbdvbase();
     Supexec(install_vector);
 
-    printf("%s installed: ports 0 and 1 as pads 0 and 1.\n", PROVIDER);
+    say(PROVIDER " installed: ports 0 and 1 as pads 0 and 1.\r\n");
 
     return 1;
 }

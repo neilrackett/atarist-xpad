@@ -47,7 +47,6 @@
  */
 
 #include <mint/osbind.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "../xpad.h"
@@ -448,13 +447,41 @@ static void allocate_fire(void)
     cfg.fire = joypkt_spare(taken);
 }
 
+/*
+ * Console output goes through Cconws, never printf. This stays resident
+ * and keeps every byte of library it links, and printf alone is 7K of
+ * it, mostly floating point that nothing here prints. The Makefile
+ * links libcmini rather than mintlib for the same reason.
+ */
+static void say(const char *s)
+{
+    (void)Cconws(s);
+}
+
+/* Decimal, for the pad numbers and the autofire rate. */
+static void say_number(unsigned n)
+{
+    char s[11]; /* any unsigned fits */
+    int i = sizeof(s) - 1;
+
+    s[i] = '\0';
+    do
+    {
+        s[--i] = (char)('0' + n % 10);
+        n /= 10;
+    }
+    while (n);
+
+    say(&s[i]);
+}
+
 static void print_buttons(uint32_t mask)
 {
     unsigned i;
 
     if (!mask)
     {
-        printf("nothing");
+        say("nothing");
         return;
     }
 
@@ -464,45 +491,57 @@ static void print_buttons(uint32_t mask)
          * twice. */
         if (button_names[i].bit && (mask & button_names[i].bit) &&
             strlen(button_names[i].name) > 1)
-            printf("%s ", button_names[i].name);
+        {
+            say(button_names[i].name);
+            say(" ");
+        }
     }
 }
 
 static void describe(void)
 {
-    printf("%s\n", PROGRAM);
-    printf("Pad %d drives joystick 1.\n", cfg.pad);
+    say(PROGRAM "\r\n");
+    say("Pad ");
+    say_number((unsigned)cfg.pad);
+    say(" drives joystick 1.\r\n");
 
     if (cfg.autofire)
     {
-        printf("Autofire on ");
+        say("Autofire on ");
         print_buttons(cfg.autofire);
-        printf("at %d a second.\n", INJECT_HZ / cfg.autoperiod);
+        say("at ");
+        say_number(INJECT_HZ / cfg.autoperiod);
+        say(" a second.\r\n");
     }
 
     if (cfg.jump)
     {
-        printf("Jump on ");
+        say("Jump on ");
         print_buttons(cfg.jump);
-        printf("\n");
+        say("\r\n");
     }
 
     if (fire_named)
     {
-        printf("Fire is ");
+        say("Fire is ");
         print_buttons(cfg.fire);
-        printf("\n");
+        say("\r\n");
     }
     else
     {
-        printf("Every other button is fire.\n");
+        say("Every other button is fire.\r\n");
     }
 
     if (cfg.mouse)
-        printf("Pad %d's right stick is the mouse, click it to click.\n",
-               cfg.mouse_pad);
+    {
+        say("Pad ");
+        say_number((unsigned)cfg.mouse_pad);
+        say("'s right stick is the mouse, click it to click.\r\n");
+    }
     else
-        printf("Mouse emulation is off.\n");
+    {
+        say("Mouse emulation is off.\r\n");
+    }
 }
 
 static int install(void)
@@ -511,13 +550,13 @@ static int install(void)
 
     if (!pads)
     {
-        printf("No Xpad provider is installed, so there is nothing\n");
-        printf("to emulate a joystick from. Load a provider first.\n");
+        say("No Xpad provider is installed, so there is nothing\r\n");
+        say("to emulate a joystick from. Load a provider first.\r\n");
         return 0;
     }
 
     if (read_config())
-        printf("Read %s.\n", CFG_FILE);
+        say("Read " CFG_FILE ".\r\n");
 
     allocate_fire();
 
@@ -541,7 +580,12 @@ static int failures;
 
 static void check(int ok, const char *what)
 {
-    printf("%-44s %s\n", what, ok ? "ok" : "FAIL");
+    size_t n;
+
+    say(what);
+    for (n = strlen(what); n < 44; n++)
+        Cconout(' ');
+    say(ok ? " ok\r\n" : " FAIL\r\n");
     if (!ok)
         failures++;
 }
@@ -615,7 +659,7 @@ static int selftest(void)
 {
     int i;
 
-    printf("Xpad joystick and mouse emulation\n\n");
+    say("Xpad joystick and mouse emulation\r\n\r\n");
 
     xpad_init(&demo, XPAD_MAX_TEST_PADS, XPAD_CAP_ANALOG, PROGRAM, 0);
 
@@ -768,9 +812,8 @@ static int selftest(void)
     ticks(1);
     check(1, "an empty vector slot is survivable");
 
-    printf("\n%s\n", failures ? "FAILED" : "all checks passed");
-    printf("XPAD-DONE %d\n", failures ? 1 : 0);
-    fflush(stdout);
+    say(failures ? "\r\nFAILED\r\n" : "\r\nall checks passed\r\n");
+    say(failures ? "XPAD-DONE 1\r\n" : "XPAD-DONE 0\r\n");
 
     return failures ? 1 : 0;
 }

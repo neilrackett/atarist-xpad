@@ -36,6 +36,19 @@ AS          = m68k-atari-mint-as
 VASM        = vasmm68k_mot
 CFLAGS      = $(WARNINGS) -O2 -fomit-frame-pointer -m68000
 
+# Drivers and anything resident link libcmini rather than mintlib, and
+# print with Cconws rather than printf, because a TSR keeps every byte
+# it links. Under EmuTOS, XPADJOY cost 202,798 bytes of free RAM with
+# mintlib and took 260,130 off the largest free block, because it left
+# a hole besides. It now costs 6,746, and the others moved alike.
+# XPADDEV exits, but it is a driver and is built like one. Self tests
+# link what the program they test links. crt0.o goes first because TOS
+# starts a program at the first byte of its text. The viewer and XPONG
+# are an app and a game, where size matters less, so they link mintlib.
+CMINI       = /freemint/libcmini
+CMINIPRE    = -nostdlib -I$(CMINI)/include $(CMINI)/lib/crt0.o
+CMINIPOST   = -L$(CMINI)/lib -lcmini -lgcc
+
 HOSTCC      = cc
 # -Itest supplies a stub <mint/osbind.h> so both halves build unmodified.
 # The cast warnings are inherent to compiling code written for 32-bit
@@ -155,13 +168,13 @@ JOYSRC = $(JOYDIR)/joystick.c $(JOYDIR)/joyvec.s $(SRC)/xpad.c \
 JOYDEP = $(JOYSRC) $(JOYDIR)/translate.h $(SRC)/xpad.h
 
 $(DIST)/XPADJOY.PRG: $(JOYDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(JOYSRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(JOYSRC) $(CMINIPOST) -o $@
 
 # The same source built to run its self test and exit. A separate binary
 # because Hatari's --auto takes a path and no arguments, so the resident
 # driver's -t flag is reachable by hand but not by the harness.
 $(BUILD)/JOYTEST.TOS: $(JOYDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(JOYSRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(JOYSRC) $(CMINIPOST) -o $@
 
 # The joystick driver plus the left mouse button: its joyvec trampoline
 # and translation are reused as they are, and only mousevec is new.
@@ -171,10 +184,10 @@ JMSRC  = $(JMDIR)/joymouse.c $(JMDIR)/mousevec.s $(JOYDIR)/joyvec.s \
 JMDEP  = $(JMSRC) $(JMDIR)/combine.h $(JOYDIR)/translate.h $(SRC)/xpad.h
 
 $(DIST)/XPADJM.PRG: $(JMDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(JMSRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(JMSRC) $(CMINIPOST) -o $@
 
 $(BUILD)/JMTEST.TOS: $(JMDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(JMSRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(JMSRC) $(CMINIPOST) -o $@
 
 KEYDIR = $(DRIVERS)/keyboard
 KEYSRC = $(KEYDIR)/keyboard.c $(KEYDIR)/kbdvec.s $(SRC)/xpad.c \
@@ -182,10 +195,10 @@ KEYSRC = $(KEYDIR)/keyboard.c $(KEYDIR)/kbdvec.s $(SRC)/xpad.c \
 KEYDEP = $(KEYSRC) $(KEYDIR)/keymap.h $(SRC)/xpad.h
 
 $(DIST)/XPADKEY.PRG: $(KEYDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(KEYSRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(KEYSRC) $(CMINIPOST) -o $@
 
 $(BUILD)/KEYTEST.TOS: $(KEYDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(KEYSRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(KEYSRC) $(CMINIPOST) -o $@
 
 # The STE driver is the only one that polls, so it is the only one with
 # an ETV hook: nothing calls a driver when a joypad button changes.
@@ -195,10 +208,10 @@ STESRC = $(STEDIR)/stepad.c $(STEDIR)/etv.s $(SRC)/xpad.c \
 STEDEP = $(STESRC) $(STEDIR)/decode.h $(SRC)/xpad.h
 
 $(DIST)/XPADSTE.PRG: $(STEDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(STESRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(STESRC) $(CMINIPOST) -o $@
 
 $(BUILD)/STETEST.TOS: $(STEDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(STESRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(STESRC) $(CMINIPOST) -o $@
 
 # The DevOps driver only points the cookie at a block the workstation
 # keeps in the cartridge, so it has no hook and no trampoline.
@@ -207,10 +220,10 @@ DEVSRC = $(DEVDIR)/devops.c $(SRC)/xpad.c $(SRC)/xpad_provider.c
 DEVDEP = $(DEVSRC) $(DEVDIR)/locate.h $(SRC)/xpad.h
 
 $(DIST)/XPADDEV.PRG: $(DEVDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(DEVSRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(DEVSRC) $(CMINIPOST) -o $@
 
 $(BUILD)/DEVTEST.TOS: $(DEVDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(DEVSRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(DEVSRC) $(CMINIPOST) -o $@
 
 # Its workstation half is Python, so its tests are kept out of the
 # default goal, which needs nothing but a compiler.
@@ -235,10 +248,10 @@ EMUSRC = $(TOOLS)/xpademu.c $(TOOLS)/emuetv.s $(SRC)/xpad.c \
 EMUDEP = $(EMUSRC) $(TOOLS)/joypkt.h $(SRC)/xpad.h
 
 $(DIST)/XPADEMU.PRG: $(EMUDEP) | $(DIST)
-	$(CC) $(CFLAGS) $(EMUSRC) -o $@
+	$(CC) $(CFLAGS) $(CMINIPRE) $(EMUSRC) $(CMINIPOST) -o $@
 
 $(BUILD)/EMUTEST.TOS: $(EMUDEP) | $(BUILD)
-	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(EMUSRC) -o $@
+	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(CMINIPRE) $(EMUSRC) $(CMINIPOST) -o $@
 
 $(DIST)/XPADEMU.CFG: $(TOOLS)/XPADEMU.CFG | $(DIST)
 	cp $< $@

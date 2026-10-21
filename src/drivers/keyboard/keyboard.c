@@ -39,7 +39,6 @@
 #include <mint/basepage.h>
 #include <mint/osbind.h>
 #include <mint/ostruct.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "../../xpad.h"
@@ -120,6 +119,27 @@ static long read_tos_version(void)
     return 0;
 }
 
+/* As in the joystick driver: Cconws, never printf, because a resident
+ * driver keeps every byte of library it links. */
+static void say(const char *s)
+{
+    (void)Cconws(s);
+}
+
+/* The version as TOS writes it, 2.06 for 0x0206. */
+static void say_tos_version(void)
+{
+    static const char hex[] = "0123456789abcdef";
+    char s[5];
+
+    s[0] = hex[(tos_version >> 8) & 0xf];
+    s[1] = '.';
+    s[2] = hex[(tos_version >> 4) & 0xf];
+    s[3] = hex[tos_version & 0xf];
+    s[4] = '\0';
+    say(s);
+}
+
 /* ------------------------------------------------------------------ */
 /* Self test                                                           */
 /* ------------------------------------------------------------------ */
@@ -129,7 +149,12 @@ static int chain_calls;
 
 static void check(int ok, const char *what)
 {
-    printf("%-46s %s\n", what, ok ? "ok" : "FAIL");
+    size_t n;
+
+    say(what);
+    for (n = strlen(what); n < 46; n++)
+        Cconout(' ');
+    say(ok ? " ok\r\n" : " FAIL\r\n");
     if (!ok)
         failures++;
 }
@@ -170,7 +195,9 @@ static int selftest(void)
     xpad_kbdvec_chain = chain_stub;
 
     Supexec(read_tos_version);
-    printf("TOS %x.%02x\n\n", tos_version >> 8, tos_version & 0xff);
+    say("TOS ");
+    say_tos_version();
+    say("\r\n\r\n");
 
     press(XPAD_KEY_CTRL);
     check(buttons() == XPAD_SOUTH, "Ctrl is fire");
@@ -246,9 +273,8 @@ static int selftest(void)
     check(ok, "every mapped key sets its own button and no other");
     check(buttons() == 0, "the keymap sweep leaves nothing held");
 
-    printf("\n%s\n", failures ? "FAILED" : "all checks passed");
-    printf("XPAD-DONE %d\n", failures ? 1 : 0);
-    fflush(stdout);
+    say(failures ? "\r\nFAILED\r\n" : "\r\nall checks passed\r\n");
+    say(failures ? "XPAD-DONE 1\r\n" : "XPAD-DONE 0\r\n");
 
     return failures ? 1 : 0;
 }
@@ -277,15 +303,16 @@ static int install(void)
 
     if (tos_version < 0x0200)
     {
-        printf("Needs TOS 2.0 or later; this is %x.%02x.\n",
-               tos_version >> 8, tos_version & 0xff);
-        printf("Older TOS has no kbdvec, so key releases cannot be seen.\n");
+        say("Needs TOS 2.0 or later; this is ");
+        say_tos_version();
+        say(".\r\n");
+        say("Older TOS has no kbdvec, so key releases cannot be seen.\r\n");
         return 0;
     }
 
     if (xpad_find())
     {
-        printf("An Xpad provider is already installed. Leaving it alone.\n");
+        say("An Xpad provider is already installed. Leaving it alone.\r\n");
         return 0;
     }
 
@@ -293,14 +320,14 @@ static int install(void)
 
     if (!xpad_publish(&block))
     {
-        printf("Could not install the XPAD cookie. Is the jar full?\n");
+        say("Could not install the XPAD cookie. Is the jar full?\r\n");
         return 0;
     }
 
     vecs = Kbdvbase();
     Supexec(install_vector);
 
-    printf("%s installed: DOOM controls as pad 0.\n", PROVIDER);
+    say(PROVIDER " installed: DOOM controls as pad 0.\r\n");
 
     return 1;
 }

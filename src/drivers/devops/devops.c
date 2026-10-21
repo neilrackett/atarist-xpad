@@ -28,11 +28,50 @@
  */
 
 #include <mint/osbind.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "../../xpad.h"
 #include "locate.h"
+
+/* As in the joystick driver: Cconws, never printf. Nothing here stays
+ * resident, but it is a driver and is built like the others. */
+static void say(const char *s)
+{
+    (void)Cconws(s);
+}
+
+/* Decimal, for the pad count. */
+static void say_number(unsigned n)
+{
+    char s[11]; /* any unsigned fits */
+    int i = sizeof(s) - 1;
+
+    s[i] = '\0';
+    do
+    {
+        s[--i] = (char)('0' + n % 10);
+        n /= 10;
+    }
+    while (n);
+
+    say(&s[i]);
+}
+
+/* Six hex digits, enough for any address a 68000 can reach. */
+static void say_address(unsigned long a)
+{
+    static const char hex[] = "0123456789ABCDEF";
+    char s[7];
+    int i;
+
+    for (i = 5; i >= 0; i--)
+    {
+        s[i] = hex[a & 0xf];
+        a >>= 4;
+    }
+    s[6] = '\0';
+    say(s);
+}
 
 /* ------------------------------------------------------------------ */
 /* Install                                                             */
@@ -54,7 +93,7 @@ static int install(const volatile uint32_t *where)
      * driver must not displace something better. */
     if (xpad_find())
     {
-        printf("An Xpad provider is already installed. Leaving it alone.\n");
+        say("An Xpad provider is already installed. Leaving it alone.\r\n");
         return 0;
     }
 
@@ -68,13 +107,13 @@ static int install(const volatile uint32_t *where)
         break;
 
     case XPAD_DEVOPS_TOO_SMALL:
-        printf("The DevOps rom4 area is too small\n"
-               "for an Xpad block.\n");
+        say("The DevOps rom4 area is too small\r\n"
+            "for an Xpad block.\r\n");
         return 0;
 
     default:
-        printf("No DevOps rom4 area. XPADDEV needs a\n"
-               "SidecarTridge running md-devops.\n");
+        say("No DevOps rom4 area. XPADDEV needs a\r\n"
+            "SidecarTridge running md-devops.\r\n");
         return 0;
     }
 
@@ -82,21 +121,23 @@ static int install(const volatile uint32_t *where)
 
     if (!xpad_valid(x))
     {
-        printf("No Xpad block in the rom4 area yet.\n"
-               "Run xpaddev.py init on the workstation,\n"
-               "then reset the ST.\n");
+        say("No Xpad block in the rom4 area yet.\r\n"
+            "Run xpaddev.py init on the workstation,\r\n"
+            "then reset the ST.\r\n");
         return 0;
     }
 
     if (!xpad_publish(x))
     {
-        printf("Could not install the XPAD cookie. Is the jar full?\n");
+        say("Could not install the XPAD cookie. Is the jar full?\r\n");
         return 0;
     }
 
-    printf("Xpad from the workstation, %d pads\n"
-           "in the cartridge at $%06lX.\n",
-           x->pad_count, (unsigned long)addr);
+    say("Xpad from the workstation, ");
+    say_number(x->pad_count);
+    say(" pads\r\nin the cartridge at $");
+    say_address((unsigned long)addr);
+    say(".\r\n");
 
     return 1;
 }
@@ -133,7 +174,12 @@ static int failures;
 
 static void check(int ok, const char *what)
 {
-    printf("%-44s %s\n", what, ok ? "ok" : "FAIL");
+    size_t n;
+
+    say(what);
+    for (n = strlen(what); n < 44; n++)
+        Cconout(' ');
+    say(ok ? " ok\r\n" : " FAIL\r\n");
     if (!ok)
         failures++;
 }
@@ -162,8 +208,7 @@ static int selftest(void)
 
     if (failures)
     {
-        printf("\nFAILED\nXPAD-DONE 1\n");
-        fflush(stdout);
+        say("\r\nFAILED\r\nXPAD-DONE 1\r\n");
         return 1;
     }
 
@@ -233,9 +278,8 @@ static int selftest(void)
     /* Leave the jar as we found it. */
     check(xpad_unpublish() && !xpad_find(), "unpublishes cleanly");
 
-    printf("\n%s\n", failures ? "FAILED" : "all checks passed");
-    printf("XPAD-DONE %d\n", failures ? 1 : 0);
-    fflush(stdout);
+    say(failures ? "\r\nFAILED\r\n" : "\r\nall checks passed\r\n");
+    say(failures ? "XPAD-DONE 1\r\n" : "XPAD-DONE 0\r\n");
 
     return failures ? 1 : 0;
 }

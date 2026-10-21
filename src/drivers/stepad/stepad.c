@@ -40,7 +40,6 @@
 
 #include <mint/basepage.h>
 #include <mint/osbind.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "../../xpad.h"
@@ -211,6 +210,29 @@ static void init_block(void)
     }
 }
 
+/* As in the joystick driver: Cconws, never printf, because a resident
+ * driver keeps every byte of library it links. */
+static void say(const char *s)
+{
+    (void)Cconws(s);
+}
+
+/* Eight hex digits, the way a cookie value is written. */
+static void say_hex8(unsigned long v)
+{
+    static const char hex[] = "0123456789abcdef";
+    char s[9];
+    int i;
+
+    for (i = 7; i >= 0; i--)
+    {
+        s[i] = hex[v & 0xf];
+        v >>= 4;
+    }
+    s[8] = '\0';
+    say(s);
+}
+
 /* ------------------------------------------------------------------ */
 /* Self test                                                           */
 /* ------------------------------------------------------------------ */
@@ -220,7 +242,12 @@ static int chain_calls;
 
 static void check(int ok, const char *what)
 {
-    printf("%-44s %s\n", what, ok ? "ok" : "FAIL");
+    size_t n;
+
+    say(what);
+    for (n = strlen(what); n < 44; n++)
+        Cconout(' ');
+    say(ok ? " ok\r\n" : " FAIL\r\n");
     if (!ok)
         failures++;
 }
@@ -395,8 +422,9 @@ static int selftest(void)
      * ports, so this covers the register access too.
      */
     present = stepad_present();
-    printf("\n_MCH is %08lx, enhanced ports: %s\n",
-           (unsigned long)Supexec(mch_probe), present ? "yes" : "no");
+    say("\r\n_MCH is ");
+    say_hex8((unsigned long)Supexec(mch_probe));
+    say(present ? ", enhanced ports: yes\r\n" : ", enhanced ports: no\r\n");
 
     hardware_ok = present;
     Supexec(drive_tick);
@@ -408,9 +436,8 @@ static int selftest(void)
     check(block.seq == before, "without the ports, a tick commits nothing");
     check(chain_calls > 1, "and still chains");
 
-    printf("\n%s\n", failures ? "FAILED" : "all checks passed");
-    printf("XPAD-DONE %d\n", failures ? 1 : 0);
-    fflush(stdout);
+    say(failures ? "\r\nFAILED\r\n" : "\r\nall checks passed\r\n");
+    say(failures ? "XPAD-DONE 1\r\n" : "XPAD-DONE 0\r\n");
 
     return failures ? 1 : 0;
 }
@@ -437,15 +464,15 @@ static int install(void)
      * shim like this must not displace something better. */
     if (xpad_find())
     {
-        printf("An Xpad provider is already installed. Leaving it alone.\n");
+        say("An Xpad provider is already installed. Leaving it alone.\r\n");
         return 0;
     }
 
     if (!stepad_present())
     {
-        printf("This machine has no enhanced joystick ports.\n");
-        printf("An STE or a Falcon is needed: a Mega STE has the\n");
-        printf("registers but no sockets to plug a joypad into.\n");
+        say("This machine has no enhanced joystick ports.\r\n");
+        say("An STE or a Falcon is needed: a Mega STE has the\r\n");
+        say("registers but no sockets to plug a joypad into.\r\n");
         return 0;
     }
 
@@ -453,7 +480,7 @@ static int install(void)
 
     if (!xpad_publish(&block))
     {
-        printf("Could not install the XPAD cookie. Is the jar full?\n");
+        say("Could not install the XPAD cookie. Is the jar full?\r\n");
         return 0;
     }
 
@@ -463,7 +490,7 @@ static int install(void)
     hardware_ok = 1;
     Supexec(install_vector);
 
-    printf("%s installed: both enhanced ports as pads 0 and 1.\n", PROVIDER);
+    say(PROVIDER " installed: both enhanced ports as pads 0 and 1.\r\n");
 
     return 1;
 }

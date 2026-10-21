@@ -300,6 +300,11 @@ own should copy:
   `$5a0` and vector surgery alike.
 - **Fill the whole pad, or set the unchanging fields once at startup.**
   The back buffer holds what you wrote two commits ago, not zeroes.
+- **Link libcmini, and print with `Cconws` rather than `printf`.** A
+  resident driver keeps every byte it links. Built on mintlib with
+  `printf`, the joystick driver cost 202,798 bytes of free RAM under
+  EmuTOS and took 260,130 off the largest free block; built as it is
+  now, it costs 6,746. The Makefile shows the link line.
 
 The rules every provider follows, from publishing to the order of a
 commit, are in [the specification](specification.md), and adding Xpad

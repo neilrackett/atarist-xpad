@@ -388,6 +388,17 @@ Listed so they do not get helpfully undone:
 - The deadzone arithmetic is deliberately 16 bit. A 68000 has no 32-bit
   multiply, so widening any operand turns each `MULU.W` into a
   `__mulsi3` libcall. The same applies to `XPAD_PAD_AT()`.
+- **Drivers and anything resident link libcmini, and never call
+  `printf`.** A resident program keeps every byte it links. On mintlib
+  with `printf`, each driver cost about 200K of free RAM under EmuTOS
+  and took about 260K off the largest free block; on libcmini with
+  `Cconws`, they cost 7K to 12K. `printf` alone is 7K of libcmini,
+  mostly floating point nothing prints, so a message that needs a
+  number gets a few lines of its own, as `say_number()`, `say_hex8()`
+  and `say_tos_version()` do. XPADDEV exits, but it is a driver and is
+  built like one. Self tests link what the program they test links.
+  Apps and games, the viewer and XPONG, link mintlib: size matters
+  less in a program that exits when you are done with it.
 
 ## Style
 
