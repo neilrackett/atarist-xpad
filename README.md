@@ -194,6 +194,7 @@ which provides `stcmd`.
 | `src/tools/`    | `XPADEMU`, `XPADVIEW`, and the generator for the assembler equates       |
 | `examples/`     | A worked assembly consumer, and Xpong                                    |
 | `docs/`         | The specification, and everything else in detail                         |
+| `.claude/skills/` | The `xpad` skill, for using Xpad from your own project with Claude Code |
 | `test/`         | Host tests, and the harness that runs ST programs under Hatari           |
 
 Working practices for contributors are in [AGENTS.md](AGENTS.md).

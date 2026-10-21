@@ -46,6 +46,17 @@ build genuinely cannot take a submodule. If you do copy, record the
 commit you copied in your own README, and treat `XPAD_VERSION` as the
 thing to check when something behaves oddly.
 
+**Working with Claude Code?** The submodule carries a skill,
+`lib/xpad/.claude/skills/xpad/SKILL.md`: the read loop, the provider
+checklist and the build traps on one page. A skill inside a submodule
+loads only once Claude reads or edits a file under it, so point your
+project's `AGENTS.md` or `CLAUDE.md` at it with a line such as:
+
+```
+Anything that reads or publishes Xpad: read
+lib/xpad/.claude/skills/xpad/SKILL.md first.
+```
+
 ## Cross-compiling with atarist-toolkit-docker
 
 **There is one trap if you cross-compile through

@@ -23,6 +23,15 @@ read more, in the house style of the author's other projects. Detail
 belongs in `docs/`, and a new section there is linked from the README
 rather than written into it.
 
+**Keep the skill true.** `.claude/skills/xpad/SKILL.md` is the short
+version for somebody using xpad from their own project, where this file
+is never read. A change to the ABI, a provider rule or the build advice
+is not finished until the skill says the same. It points into `docs/`
+for detail rather than repeating it, and should stay that way. In a
+consumer it loads only once Claude touches a file inside the submodule,
+which is why `docs/integrating.md` asks consumers to point their own
+agent instructions at it.
+
 ## Layout
 
 ```
@@ -63,6 +72,7 @@ test/run-hatari.py  boots an ST program under Hatari, relays its output
 verify.sh           runs every test, across both toolchains
 Makefile            test, check, st and hatari targets
 README.md           overview, providers, tools; links into docs/
+.claude/skills/xpad the skill: using xpad from another project
 docs/               the specification, integration, assembly, drivers,
                     XPADEMU, XPADVIEW and Xpong in detail
 LICENSE             BSD-2-Clause
