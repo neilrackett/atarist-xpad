@@ -118,8 +118,9 @@ button is held cannot leave it stuck down.
 Publishes both joystick ports as two pads, each with the d-pad and
 `XPAD_SOUTH`. Works on any ST ever made, which makes it the floor the
 [fallback ladder](integrating.md#falling-back) rests on. Because
-MD/Sidepad synthesises `joyvec` packets to inject a Bluetooth
-controller, this picks that up too, with no change on its side.
+MD/SideBlaster (formerly MD/Sidepad) synthesises `joyvec` packets to
+inject a Bluetooth controller, this picks that up too, with no change
+on its side.
 
 It publishes two pads partly because the packet carries both bytes
 anyway, and partly because a single pad provider never exercises the

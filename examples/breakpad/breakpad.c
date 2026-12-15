@@ -6,10 +6,11 @@
  * installed Xpad provider starts it. Low resolution, so it needs a
  * colour monitor.
  *
- * EXAMPLE GAME. Ported from MD/Sidepad's BREAKPAD, which hooked the
- * IKBD's joystick and mouse vectors and asked which to use; this reads
- * nothing but Xpad, through ../common/xgame.h, and the two sticks take
- * the joystick's and the mouse's places.
+ * EXAMPLE GAME. Ported from the BREAKPAD example of MD/SideBlaster
+ * (formerly MD/Sidepad), which hooked the IKBD's joystick and mouse
+ * vectors and asked which to use; this reads nothing but Xpad, through
+ * ../common/xgame.h, and the two sticks take the joystick's and the
+ * mouse's places.
  *
  * Controls, on the pad that started the game:
  *

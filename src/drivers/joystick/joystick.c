@@ -14,8 +14,9 @@
  * reports for a port. It needs no periodic hook at all, because joyvec
  * is called for us whenever the joystick changes.
  *
- * Because MD/Sidepad synthesises joyvec packets to inject its Bluetooth
- * controller, this driver picks that up with no firmware change.
+ * Because MD/SideBlaster (formerly MD/Sidepad) synthesises joyvec
+ * packets to inject its Bluetooth controller, this driver picks that up
+ * with no firmware change.
  *
  *   XPADJOY        install and stay resident
  *   XPADJOY -t     run the self test and exit, installing nothing
@@ -43,7 +44,7 @@
 
 /*
  * Both bytes of the packet, one pad each. Port 1 is where a stick
- * actually plugs in, and where MD/Sidepad injects; port 0 is normally
+ * actually plugs in, and where MD/SideBlaster injects; port 0 is normally
  * the mouse, so pad 0 usually sits idle. Publishing it anyway is what
  * makes this a two pad provider, which is worth having as an example:
  * a driver with one pad never exercises the buffer stride, because the

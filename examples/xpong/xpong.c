@@ -9,11 +9,11 @@
  *   XPONG       play
  *   XPONG -d    publish a demo provider and watch it play itself
  *
- * EXAMPLE GAME. Ported from MD/Sidepad's SIDEPONG, which hooked the
- * IKBD's joystick and mouse vectors; this reads nothing but Xpad. Find
- * the block once, read every pad once a frame, and work out presses by
- * comparing with the frame before, since Xpad leaves edge detection to
- * the game on purpose.
+ * EXAMPLE GAME. Ported from the SIDEPONG example of MD/SideBlaster
+ * (formerly MD/Sidepad), which hooked the IKBD's joystick and mouse
+ * vectors; this reads nothing but Xpad. Find the block once, read every
+ * pad once a frame, and work out presses by comparing with the frame
+ * before, since Xpad leaves edge detection to the game on purpose.
  *
  * Controls, on any pad:
  *

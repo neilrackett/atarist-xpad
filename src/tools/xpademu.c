@@ -9,11 +9,11 @@
  *
  * EXAMPLE CONSUMER, and the one people actually run. It publishes
  * nothing and owns nothing, so it composes with every provider: a
- * Bluetooth pad through COMpad, a Mega Drive pad through MD/Sidepad,
- * an STE joypad, the keyboard shim. Whatever put the block in the
+ * Bluetooth pad through COMpad or MD/SideBlaster (formerly MD/Sidepad), an STE
+ * joypad, the keyboard shim. Whatever put the block in the
  * cookie jar, this turns it into input a 1987 game understands.
  *
- * Inspired by, and ported from, the assembly injector in MD/Sidepad:
+ * Inspired by, and ported from, the assembly injector in MD/SideBlaster:
  * https://github.com/neilrackett/md-sidepad
  * (target/atarist/src/userfw.s). The mechanism below is its work, made
  * to run on real hardware; this is the same idea reading an XPAD block

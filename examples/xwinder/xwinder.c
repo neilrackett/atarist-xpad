@@ -6,9 +6,10 @@
  * whatever pads the installed Xpad provider has. Low resolution, so it
  * needs a colour monitor.
  *
- * EXAMPLE GAME. Ported from MD/Sidepad's SIDEWINDER, which hooked the
- * IKBD's joystick vector and read joystick 1; this reads nothing but
- * Xpad, through ../common/xgame.h.
+ * EXAMPLE GAME. Ported from the SIDEWINDER example of MD/SideBlaster
+ * (formerly MD/Sidepad), which hooked the IKBD's joystick vector and
+ * read joystick 1; this reads nothing but Xpad, through
+ * ../common/xgame.h.
  *
  * Steer around the pit, eat the apples, and don't bite yourself, the
  * walls or the other snake. Every apple makes you longer, and every few

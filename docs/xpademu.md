@@ -10,8 +10,8 @@ from the drivers, and the one most people will actually run. It
 publishes nothing and owns nothing: it reads whatever `XPAD` block is
 installed and injects real IKBD packets, so an unmodified game from 1987
 sees a joystick on port 1 and GEM sees a mouse. Whatever put the block
-in the jar, a Bluetooth pad through COMpad, a Mega Drive pad through
-MD/Sidepad, an STE joypad, the keyboard shim, comes out the far end as
+in the jar, a Bluetooth pad through COMpad or MD/SideBlaster (formerly
+MD/Sidepad), an STE joypad, the keyboard shim, comes out the far end as
 input that needs no port at all.
 
 It installs from `AUTO` after a provider, reads `XPADEMU.CFG` from the
@@ -57,7 +57,7 @@ resident.
 ## How it works
 
 The mechanism is ported from the assembly injector in
-[MD/Sidepad](https://github.com/neilrackett/md-sidepad), which worked
+[MD/SideBlaster](https://github.com/neilrackett/md-sidepad), which worked
 it out on real hardware. Three parts of it are not obvious:
 
 - **The vectors are read live**, out of `KBDVECS`, on every injection.
@@ -79,7 +79,7 @@ any of this. You cannot write to a receive register, so there is no
 software fix for that tier.
 
 On real hardware, driven by a Bluetooth pad through COMpad, the mouse
-and every MD/Sidepad demo work as intended. Most original games tried
+and every MD/SideBlaster demo work as intended. Most original games tried
 from floppy do not, which is that limit showing: they read the IKBD
 themselves.
 

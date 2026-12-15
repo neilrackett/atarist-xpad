@@ -438,9 +438,9 @@ Follow the existing file exactly rather than any general convention.
 single-provider rule does not apply to it and it composes with every
 driver here and every external one.
 
-Its mechanism is ported from
-[MD/Sidepad](https://github.com/neilrackett/md-sidepad)'s
-`target/atarist/src/userfw.s`, which established it on real hardware.
+Its mechanism is ported from `target/atarist/src/userfw.s` in
+[MD/SideBlaster](https://github.com/neilrackett/md-sidepad) (formerly
+MD/Sidepad), which established it on real hardware.
 Four things in it are load-bearing and easy to undo by accident:
 
 - **`joyslot` and `mouseslot` hold the ADDRESSES of the `KBDVECS`
@@ -508,7 +508,7 @@ picture costs a frame, but that only happens between points.
 ## The other games
 
 Invaders, Xroids, Breakpad, Landing Pad, Launchpad and Xwinder came from
-MD/Sidepad, where they hooked the IKBD, and read only Xpad now, through
+MD/SideBlaster, where they hooked the IKBD, and read only Xpad now, through
 `examples/common`. Every press, stick and trigger goes through
 `xinput.h`, every pulse through `xgame_feel()` and so `rumble.h`, and
 `xgame_read()` runs once for every frame drawn, animations included,

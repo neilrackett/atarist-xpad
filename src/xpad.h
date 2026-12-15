@@ -261,7 +261,7 @@ extern "C"
         uint16_t seq;         /* incremented on every commit       */
         uint8_t pad_count;    /* slots present, 1..XPAD_MAX_PADS   */
         uint8_t active;       /* front buffer index, 0 or 1 ONLY   */
-        const char *provider; /* NUL terminated, eg "MD/Sidepad 1.1" */
+        const char *provider; /* NUL terminated, eg "MD/SideBlaster 2.0.0" */
         XPAD_REQ *req;        /* NULL when unsupported             */
         XPAD_PAD pads[2][XPAD_MAX_PADS];
     } XPAD;

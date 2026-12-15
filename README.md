@@ -33,7 +33,7 @@ the ST. Only one can be installed at a time.
 | Name | What it connects | You'll need |
 | ---- | ---------------- | ----------- |
 | [COMpad](https://github.com/neilrackett/pico-compad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the serial port | A Raspberry Pi Pico W and a MAX3232 module |
-| [MD/Sidepad](https://github.com/neilrackett/md-sidepad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the cartridge port | A SidecarTridge Multi-device |
+| [MD/SideBlaster](https://github.com/neilrackett/md-sidepad) (formerly MD/Sidepad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the cartridge port, and OPL3 music | A SidecarTridge Multi-device |
 
 There are also five example drivers here. They're written to be read
 and copied by anyone making a provider of their own, but they work too:
@@ -167,16 +167,16 @@ as `XPAD_NORTH` and `XPAD_WEST`, in new code.
 
 ## Known limitations
 
-- Only one provider can be installed at a time, so COMpad, MD/Sidepad
-  and the example drivers are alternatives rather than something to run
-  together. The example drivers refuse to install when one is already
+- Only one provider can be installed at a time, so COMpad,
+  MD/SideBlaster and the example drivers are alternatives rather than
+  something to run together. The example drivers refuse to install when one is already
   there.
 - `XPADEMU.PRG` reaches games through the system joystick and mouse
   handlers, so games that read the keyboard processor themselves, which
   includes many original floppy games, won't see your pad. Software
   written for Xpad is unaffected.
 - None of the example drivers offers rumble. For that you need a
-  provider such as COMpad or MD/Sidepad.
+  provider such as COMpad or MD/SideBlaster.
 - The example drivers pass their tests under Hatari, but haven't been
   run on real hardware yet.
 

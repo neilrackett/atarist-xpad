@@ -9,7 +9,8 @@
  * keymap.h. What is left in xpademu.c is vector surgery and file
  * reading, neither of which a host can check.
  *
- * Inspired by, and ported from, the assembly injector in MD/Sidepad:
+ * Inspired by, and ported from, the assembly injector in MD/SideBlaster
+ * (formerly MD/Sidepad):
  * https://github.com/neilrackett/md-sidepad
  * (target/atarist/src/userfw.s). The packet shapes, the live vector
  * read and the interrupt masking are all its discoveries, made on real

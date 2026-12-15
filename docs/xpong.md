@@ -7,11 +7,12 @@
 
 [`examples/xpong`](../examples/xpong) is Xpong: Pong for one player
 against the computer, or two against each other, on a pad each or
-sharing one. It is a port of MD/Sidepad's SIDEPONG, which hooked the
-IKBD's joystick and mouse vectors; Xpong reads nothing but Xpad, so it
-plays the same on any provider. Two joysticks through `XPADJOY` give
-two players, the keyboard gives one against the computer, and COMpad
-gives up to four pads with rumble.
+sharing one. It is a port of the SIDEPONG example of MD/SideBlaster
+(formerly MD/Sidepad), which hooked the IKBD's joystick and mouse
+vectors; Xpong reads nothing but Xpad, so it plays the same on any
+provider. Two joysticks through `XPADJOY` give two players, the
+keyboard gives one against the computer, and COMpad gives up to four
+pads with rumble.
 
 ## Playing
 

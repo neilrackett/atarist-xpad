@@ -11,9 +11,10 @@
  * A wave ends when every incoming missile is gone; you get a bonus for
  * surviving cities and spare ammo. Lose every city and it's over.
  *
- * EXAMPLE GAME. Ported from MD/Sidepad's LAUNCHPAD, which hooked the
- * IKBD's joystick and mouse vectors and played with one or the other;
- * this reads nothing but Xpad, through ../common/xgame.h.
+ * EXAMPLE GAME. Ported from the LAUNCHPAD example of MD/SideBlaster
+ * (formerly MD/Sidepad), which hooked the IKBD's joystick and mouse
+ * vectors and played with one or the other; this reads nothing but
+ * Xpad, through ../common/xgame.h.
  *
  * Controls, on any pad:
  *

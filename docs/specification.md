@@ -83,7 +83,7 @@ static XPAD     state;
 static XPAD_REQ req;
 
 xpad_init(&state, 4, XPAD_CAP_ANALOG | XPAD_CAP_RUMBLE,
-          "MD/Sidepad 1.1", &req);
+          "MD/SideBlaster 2.0.0", &req);
 xpad_publish(&state);
 
 /* once per refresh, typically from a VBL handler */

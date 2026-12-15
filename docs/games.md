@@ -11,10 +11,11 @@ provider. Every one is in `GAMES.ZIP` on the
 They run in low resolution, so they need a colour monitor, and without
 a provider they say how to install one and exit.
 
-Xpong has [a page of its own](xpong.md). The other six were MD/Sidepad's
-example games, which hooked the IKBD's joystick and mouse vectors.
-Here, the joystick became the left stick and the mouse the right, and
-games that had one player gained a second pad where it made sense.
+Xpong has [a page of its own](xpong.md). The other six were example
+games of MD/SideBlaster (formerly MD/Sidepad), which hooked the IKBD's
+joystick and mouse vectors. Here, the joystick became the left stick
+and the mouse the right, and games that had one player gained a second
+pad where it made sense.
 
 In every game, select goes back, from a game to the title and from the
 title to the desktop, and so does Escape on the keyboard. South or
