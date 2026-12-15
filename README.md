@@ -94,12 +94,38 @@ The three rumble keys are the top row of the numeric keypad. Run it as
 `XPADVIEW -d` to see it working with a demo provider and no hardware at
 all. There's more in [docs/xpadview.md](docs/xpadview.md).
 
-### Xpong
+### Games
 
-`XPONG.TOS` is Pong for one player against the computer, two with a pad
-each, or two sharing one pad, left stick against right, with rumble
-wherever your provider offers it. It needs a colour monitor. How to
-play, and what it shows anyone writing a game, is in
+`GAMES.ZIP` has seven games written for Xpad, with rumble wherever your
+provider offers it. They need a colour monitor.
+
+<table>
+  <tr>
+    <td><img src="docs/images/invaders.png" width="200" alt="Xpad Invaders title screen"></td>
+    <td><img src="docs/images/invaders-game.png" width="200" alt="Xpad Invaders, two players"></td>
+    <td><img src="docs/images/xroids.png" width="200" alt="Xroids"></td>
+    <td><img src="docs/images/breakpad.png" width="200" alt="Breakpad"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/landpad.png" width="200" alt="Landing Pad"></td>
+    <td><img src="docs/images/launchpad.png" width="200" alt="Launchpad, two players"></td>
+    <td><img src="docs/images/xwinder.png" width="200" alt="Xwinder, two players"></td>
+    <td><img src="docs/images/xpong.png" width="200" alt="Xpong"></td>
+  </tr>
+</table>
+
+| Name          | Description                                                  | File           | Players |
+| ------------- | ------------------------------------------------------------ | -------------- | :-----: |
+| Xpad Invaders | Blast the descending alien hordes, Space Invaders style      | `INVADERS.TOS` | 1-2     |
+| Xroids        | Twin stick: spin, thrust and shoot the asteroids             | `XROIDS.TOS`   | 1       |
+| Breakpad      | Breakout, with the right stick as a paddle controller        | `BREAKPAD.TOS` | 1       |
+| Landing Pad   | Touch down gently on the pads, Lunar Lander style            | `LANDPAD.TOS`  | 1       |
+| Launchpad     | Defend your cities together, Missile Command style           | `LAUNCHPD.TOS` | 1-2     |
+| Xwinder       | Snake, or two snakes against each other                      | `XWINDER.TOS`  | 1-2     |
+| Xpong         | Pong against the computer, a pad each, or sharing one pad    | `XPONG.TOS`    | 1-2     |
+
+How to play each is in [docs/games.md](docs/games.md), and Xpong,
+with what it shows anyone writing a game, in
 [docs/xpong.md](docs/xpong.md).
 
 ## Using Xpad in your software
@@ -137,6 +163,7 @@ as `XPAD_NORTH` and `XPAD_WEST`, in new code.
 | [XPADEMU](docs/xpademu.md) | Every setting, how the injection works, and its limits |
 | [XPADVIEW](docs/xpadview.md) | The reference consumer, and how it tests rumble |
 | [Xpong](docs/xpong.md) | Edge detection, analogue with a digital fallback, and rumble that always stops |
+| [Games](docs/games.md) | How to play the other six games, and the input and rumble code they share |
 
 ## Known limitations
 
@@ -192,7 +219,7 @@ which provides `stcmd`.
 | `src/`          | `xpad.h`, `xpad.c` and `xpad_provider.c`: the standard and its reference implementation |
 | `src/drivers/`  | The five example drivers                                                 |
 | `src/tools/`    | `XPADEMU`, `XPADVIEW`, and the generator for the assembler equates       |
-| `examples/`     | A worked assembly consumer, and Xpong                                    |
+| `examples/`     | A worked assembly consumer, Xpong and the other games                    |
 | `docs/`         | The specification, and everything else in detail                         |
 | `.claude/skills/` | The `xpad` skill, for using Xpad from your own project with Claude Code |
 | `test/`         | Host tests, and the harness that runs ST programs under Hatari           |

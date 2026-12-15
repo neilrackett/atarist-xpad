@@ -244,5 +244,6 @@ there.
 | `docs/drivers.md` | The five example drivers, and writing a provider |
 | `docs/assembly.md` | The equates and the worked assembly consumer |
 | `docs/xpong.md` | A game: edge detection, analogue with a digital fallback, rumble that stops |
+| `docs/games.md` | Six more games, and `examples/common`'s input and rumble helpers |
 | `docs/xpadview.md` | The reference consumer |
 | `docs/xpademu.md` | Turning any provider back into a joystick and mouse |

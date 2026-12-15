@@ -86,6 +86,11 @@ jobs:
           stcmd make check
           stcmd make st
 
+      - name: Zip the games
+        # On the runner rather than in the toolkit's container, which may
+        # have no zip. The games are already built, so make only zips.
+        run: make dist/GAMES.ZIP
+
       - name: Work out the version and tag it
         env:
           GH_TOKEN: ${{ github.token }}
@@ -139,10 +144,12 @@ jobs:
 
       - name: Replace the files on the latest release
         # The programs somebody would run, and the one config file one
-        # of them reads. Not the *TEST.TOS self tests, which exist for
-        # the harness rather than for a person, and not the library
-        # sources: a consumer takes those through a submodule, which is
-        # what docs/integrating.md tells them to do.
+        # of them reads, with every game in GAMES.ZIP. Not the *TEST.TOS
+        # self tests, which exist for the harness rather than for a
+        # person, and not the library sources: a consumer takes those
+        # through a submodule, which is what docs/integrating.md tells
+        # them to do. XPONG.TOS was once a file of its own; --clobber
+        # never removes an asset, so it is deleted here.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -156,6 +163,7 @@ jobs:
             dist/XPADVIEW.PRG \
             dist/XPADEMU.PRG \
             dist/XPADEMU.CFG \
-            dist/XPONG.TOS \
+            dist/GAMES.ZIP \
             --clobber
+          gh release delete-asset latest XPONG.TOS --yes 2>/dev/null || true
           echo "Published $VERSION to the latest release."

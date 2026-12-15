@@ -42,6 +42,10 @@ src/tools/geninc.c  generates both from xpad.h; `make inc`
 examples/asm/       a worked assembly consumer, assembled by `make check`
 examples/xpong/     an example game: Pong, one or two players, rumble
                     pong.h and rumble.h are TOS-free, host tested
+examples/common/    the other games' shared code: xinput.h (TOS-free,
+                    host tested) and xgame.h, which uses Xpong's rumble.h
+examples/invaders/  the other six games, one C file each: invaders,
+  xroids/ ...       xroids, breakpad, landpad, launchpad, xwinder
 src/xpad.c          consumer half: find a block and read it
 src/xpad_provider.c provider half: own a block and publish it
 src/drivers/joystick  example provider: both joystick ports as two pads
@@ -67,6 +71,7 @@ test/devops.py      DevOps workstation tool tests, host Python
 test/viewkeys.c     viewer key tests, host only
 test/joypkt.c       IKBD packet tests, host only
 test/xpong.c        game rules, computer opponent and rumble, host only
+test/xinput.c       the games' shared input helpers, host only
 test/mint/osbind.h  host stand-in for <mint/osbind.h>
 test/run-hatari.py  boots an ST program under Hatari, relays its output
 verify.sh           runs every test, across both toolchains
@@ -499,6 +504,22 @@ by accident:
 Rumble lengths are counted in game frames, not `_hz_200` as the viewer
 does, because every frame of a match does the same work. A new still
 picture costs a frame, but that only happens between points.
+
+## The other games
+
+Invaders, Xroids, Breakpad, Landing Pad, Launchpad and Xwinder came from
+MD/Sidepad, where they hooked the IKBD, and read only Xpad now, through
+`examples/common`. Every press, stick and trigger goes through
+`xinput.h`, every pulse through `xgame_feel()` and so `rumble.h`, and
+`xgame_read()` runs once for every frame drawn, animations included,
+or rumble lengths stretch and presses go missing. `docs/games.md` is
+what a player reads, so change it with the controls.
+
+They have no Hatari test. Each was played in EmuMD with scripted pads
+(md-sidepad's `mdfw run --harddrive dist -O pads=FILE`), its frames
+looked at and its rumble log checked for a stop after every pulse. Do
+the same after a change. `make dist/GAMES.ZIP`, on the host once they
+are built, is what the release publishes.
 
 ## Licensing
 

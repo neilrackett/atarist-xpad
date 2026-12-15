@@ -131,6 +131,9 @@ test: | $(BUILD)
 	$(HOSTCC) $(HOSTCFLAGS) test/xpong.c -o $(BUILD)/xpong
 	@$(BUILD)/xpong
 	@echo
+	$(HOSTCC) $(HOSTCFLAGS) test/xinput.c -o $(BUILD)/xinput
+	@$(BUILD)/xinput
+	@echo
 	@$(MAKE) --no-print-directory inc-check
 
 # The assembler equates are generated from xpad.h, so they cannot be
@@ -273,8 +276,33 @@ $(DIST)/XPONG.TOS: $(PONGDEP) | $(DIST)
 $(BUILD)/PONGTEST.TOS: $(PONGDEP) | $(BUILD)
 	$(CC) $(CFLAGS) -DXPAD_SELFTEST $(PONGSRC) -o $@
 
-games: $(DIST)/XPONG.TOS
-	@echo "built XPONG.TOS in $(DIST)"
+# The other example games: one file each, on examples/common's input
+# and Xpong's rumble, reading pads and nothing else, so they link
+# xpad.c alone.
+GAMEDEP = examples/common/xgame.h examples/common/xinput.h \
+          $(PONGDIR)/rumble.h $(SRC)/xpad.h $(SRC)/xpad.c
+GAMES   = $(DIST)/INVADERS.TOS $(DIST)/XROIDS.TOS $(DIST)/BREAKPAD.TOS \
+          $(DIST)/LANDPAD.TOS $(DIST)/LAUNCHPD.TOS $(DIST)/XWINDER.TOS
+
+$(DIST)/INVADERS.TOS: examples/invaders/invaders.c $(GAMEDEP) | $(DIST)
+$(DIST)/XROIDS.TOS:   examples/xroids/xroids.c $(GAMEDEP) | $(DIST)
+$(DIST)/BREAKPAD.TOS: examples/breakpad/breakpad.c $(GAMEDEP) | $(DIST)
+$(DIST)/LANDPAD.TOS:  examples/landpad/landpad.c $(GAMEDEP) | $(DIST)
+$(DIST)/LAUNCHPD.TOS: examples/launchpad/launchpad.c $(GAMEDEP) | $(DIST)
+$(DIST)/XWINDER.TOS:  examples/xwinder/xwinder.c $(GAMEDEP) | $(DIST)
+
+$(GAMES):
+	$(CC) $(CFLAGS) $< $(SRC)/xpad.c -o $@
+
+games: $(DIST)/XPONG.TOS $(GAMES)
+	@echo "built the example games in $(DIST)"
+
+# Every game in one file, for the release. Run on the host after the
+# games are built, since the toolkit's container may have no zip. -X and
+# -j keep it to the programs themselves, without folders or owners.
+$(DIST)/GAMES.ZIP: $(DIST)/XPONG.TOS $(GAMES)
+	rm -f $@
+	zip -9 -X -j $@ $^
 
 drivers: $(DIST)/XPADJOY.PRG $(DIST)/XPADJM.PRG $(DIST)/XPADKEY.PRG \
          $(DIST)/XPADSTE.PRG $(DIST)/XPADDEV.PRG
@@ -287,7 +315,7 @@ st: $(BUILD)/ABI.TOS $(DIST)/XPADJOY.PRG $(BUILD)/JOYTEST.TOS \
     $(DIST)/XPADDEV.PRG $(BUILD)/DEVTEST.TOS \
     $(DIST)/XPADVIEW.PRG $(BUILD)/VIEWTEST.TOS \
     $(DIST)/XPADEMU.PRG $(DIST)/XPADEMU.CFG $(BUILD)/EMUTEST.TOS \
-    $(DIST)/XPONG.TOS $(BUILD)/PONGTEST.TOS
+    $(DIST)/XPONG.TOS $(BUILD)/PONGTEST.TOS $(GAMES)
 	@echo "built the programs into $(DIST) and the self tests into $(BUILD)"
 	@echo "run: make hatari / hatari-joystick / hatari-joymouse"
 	@echo "     make hatari-keyboard"
