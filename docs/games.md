@@ -7,7 +7,7 @@
 
 Seven games that read nothing but Xpad, so they play the same on any
 provider. Every one is in `GAMES.ZIP` on the
-[latest release](https://github.com/neilrackett/atarist-xpad/releases/tag/latest).
+[latest release](https://neilrackett.com/atarist/atarist-xpad).
 They run in low resolution, so they need a colour monitor, and without
 a provider they say how to install one and exit.
 

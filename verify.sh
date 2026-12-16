@@ -8,7 +8,7 @@
 # There is no single make target for this, and there cannot be: the ST
 # builds need the atarist-toolkit-docker container and Hatari must not
 # run inside it. This script straddles the two, calling stcmd for the
-# build half the way md-sidepad's build.sh does.
+# build half the way md-sideblaster's build.sh does.
 #
 # Run it on the host. Takes a couple of minutes, mostly booting EmuTOS
 # six times.

@@ -5,7 +5,7 @@
 | an IKBD vector from C.
 |
 | Ported from the assembly injector in MD/SideBlaster (formerly MD/Sidepad):
-| https://github.com/neilrackett/md-sidepad
+| https://neilrackett.com/atarist/md-sideblaster
 | (target/atarist/src/userfw.s). Everything here is its discovery; only
 | the surrounding program is new.
 |

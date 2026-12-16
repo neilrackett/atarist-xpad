@@ -14,7 +14,7 @@
  * cookie jar, this turns it into input a 1987 game understands.
  *
  * Inspired by, and ported from, the assembly injector in MD/SideBlaster:
- * https://github.com/neilrackett/md-sidepad
+ * https://neilrackett.com/atarist/md-sideblaster
  * (target/atarist/src/userfw.s). The mechanism below is its work, made
  * to run on real hardware; this is the same idea reading an XPAD block
  * instead of one cartridge's private byte, written in C because

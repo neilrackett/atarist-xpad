@@ -32,8 +32,8 @@ the ST. Only one can be installed at a time.
 
 | Name | What it connects | You'll need |
 | ---- | ---------------- | ----------- |
-| [COMpad](https://github.com/neilrackett/pico-compad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the serial port | A Raspberry Pi Pico W and a MAX3232 module |
-| [MD/SideBlaster](https://github.com/neilrackett/md-sidepad) (formerly MD/Sidepad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the cartridge port, and OPL3 music | A SidecarTridge Multi-device |
+| [COMpad](https://neilrackett.com/atarist/pico-compad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the serial port | A Raspberry Pi Pico W and a MAX3232 module |
+| [MD/SideBlaster](https://neilrackett.com/atarist/md-sideblaster) (formerly MD/Sidepad) | Up to four Bluetooth gamepads, with analogue sticks and rumble, through the cartridge port, and OPL3 music | A SidecarTridge Multi-device |
 
 There are also five example drivers here. They're written to be read
 and copied by anyone making a provider of their own, but they work too:
@@ -52,7 +52,7 @@ What each driver does, and doesn't, is in
 ## Installation
 
 1. Download what you need from the
-   [latest release](https://github.com/neilrackett/atarist-xpad/releases/tag/latest),
+   [latest release](https://neilrackett.com/atarist/atarist-xpad),
    which is rebuilt whenever `main` changes.
 2. Install a provider, following its own instructions, or copy one of
    the example drivers into the `AUTO` folder of your boot disk.

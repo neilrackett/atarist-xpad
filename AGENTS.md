@@ -136,7 +136,7 @@ make hatari-integration            drivers from AUTO, viewer reads them
 
 There is deliberately no `make` target that runs the lot: `st` needs the
 container and Hatari must not run inside it, so the two halves are
-straddled by a script instead, the way md-sidepad's `build.sh` does it.
+straddled by a script instead, the way md-sideblaster's `build.sh` does it.
 `verify.sh` refuses to run under `stcmd` for that reason.
 
 **CI covers two of the three legs.** `.github/workflows/pr.yml` runs
@@ -439,7 +439,7 @@ single-provider rule does not apply to it and it composes with every
 driver here and every external one.
 
 Its mechanism is ported from `target/atarist/src/userfw.s` in
-[MD/SideBlaster](https://github.com/neilrackett/md-sidepad) (formerly
+[MD/SideBlaster](https://neilrackett.com/atarist/md-sideblaster) (formerly
 MD/Sidepad), which established it on real hardware.
 Four things in it are load-bearing and easy to undo by accident:
 
@@ -516,7 +516,7 @@ or rumble lengths stretch and presses go missing. `docs/games.md` is
 what a player reads, so change it with the controls.
 
 They have no Hatari test. Each was played in EmuMD with scripted pads
-(md-sidepad's `mdfw run --harddrive dist -O pads=FILE`), its frames
+(md-sideblaster's `mdfw run --harddrive dist -O pads=FILE`), its frames
 looked at and its rumble log checked for a stop after every pulse. Do
 the same after a change. `make dist/GAMES.ZIP`, on the host once they
 are built, is what the release publishes.

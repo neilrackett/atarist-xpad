@@ -11,7 +11,7 @@
  *
  * Inspired by, and ported from, the assembly injector in MD/SideBlaster
  * (formerly MD/Sidepad):
- * https://github.com/neilrackett/md-sidepad
+ * https://neilrackett.com/atarist/md-sideblaster
  * (target/atarist/src/userfw.s). The packet shapes, the live vector
  * read and the interrupt masking are all its discoveries, made on real
  * hardware. What changes here is the source of the input: Sidepad

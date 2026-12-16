@@ -57,7 +57,7 @@ resident.
 ## How it works
 
 The mechanism is ported from the assembly injector in
-[MD/SideBlaster](https://github.com/neilrackett/md-sidepad), which worked
+[MD/SideBlaster](https://neilrackett.com/atarist/md-sideblaster), which worked
 it out on real hardware. Three parts of it are not obvious:
 
 - **The vectors are read live**, out of `KBDVECS`, on every injection.
