@@ -247,3 +247,9 @@ there.
 | `docs/games.md` | Six more games, and `examples/common`'s input and rumble helpers |
 | `docs/xpadview.md` | The reference consumer |
 | `docs/xpademu.md` | Turning any provider back into a joystick and mouse |
+
+MD/SideBlaster (<https://github.com/neilrackett/md-sideblaster>) is a
+provider: up to four Bluetooth pads with rumble, from a SidecarTridge
+Multi-device in the cartridge port. It also plays OPL3 and General MIDI
+music. To add that to a game, read its `sideblaster` skill,
+`.claude/skills/sideblaster/SKILL.md`.
